@@ -1,6 +1,6 @@
-package model;
+package model.material;
 
-
+import exception.rule.InvalidOperationException;
 import model.abstraction.Material;
 
 public class Dvd extends Material {
@@ -10,7 +10,7 @@ public class Dvd extends Material {
     public Dvd(String id, String title, int durationMinutes, int totalCopies) {
         super(id, title, totalCopies);
         if (durationMinutes <= 0) {
-            throw new IllegalArgumentException("DVD duration must be greater than zero.");
+            throw new InvalidOperationException("DVD duration must be greater than zero.");
         }
         this.durationMinutes = durationMinutes;
     }

@@ -1,5 +1,6 @@
-package model;
+package model.material;
 
+import exception.rule.InvalidOperationException;
 import model.abstraction.Material;
 
 public class Book extends Material {
@@ -9,7 +10,7 @@ public class Book extends Material {
     public Book(String id, String title, String author, int totalCopies) {
         super(id, title, totalCopies);
         if (author == null || author.isBlank()) {
-            throw new IllegalArgumentException("Book author cannot be null or blank.");
+            throw new InvalidOperationException("Book author cannot be null or blank.");
         }
         this.author = author.trim();
     }

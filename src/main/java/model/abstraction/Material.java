@@ -1,5 +1,8 @@
 package model.abstraction;
 
+import exception.record.MaterialNotAvailableException;
+import exception.rule.InvalidOperationException;
+
 public abstract class Material {
     private final String id;
     private final String title;
@@ -8,13 +11,13 @@ public abstract class Material {
 
     protected Material(String id, String title, int totalCopies) {
         if (id == null || id.isBlank()) {
-            throw new IllegalArgumentException("Material ID cannot be null or blank.");
+            throw new InvalidOperationException("Material ID cannot be null or blank.");
         }
         if (title == null || title.isBlank()) {
-            throw new IllegalArgumentException("Material title cannot be null or blank.");
+            throw new InvalidOperationException("Material title cannot be null or blank.");
         }
         if (totalCopies <= 0) {
-            throw new IllegalArgumentException("Total copies must be greater than zero.");
+            throw new InvalidOperationException("Total copies must be greater than zero.");
         }
         this.id = id.trim();
         this.title = title.trim();
@@ -30,14 +33,14 @@ public abstract class Material {
 
     public void borrowCopy() {
         if (availableCopies <= 0) {
-            throw new IllegalStateException("No available copies for material: " + id);
+            throw new MaterialNotAvailableException("No available copies for material: " + id);
         }
         availableCopies--;
     }
 
     public void returnCopy() {
         if (availableCopies >= totalCopies) {
-            throw new IllegalStateException("All copies are already returned for material: " + id);
+            throw new InvalidOperationException("All copies are already returned for material: " + id);
         }
         availableCopies++;
     }
