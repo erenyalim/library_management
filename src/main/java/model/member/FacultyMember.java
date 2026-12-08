@@ -1,7 +1,7 @@
 package model.member;
 
 import exception.rule.InvalidOperationException;
-import model.abstraction.Member;
+import model.base.Member;
 
 public class FacultyMember extends Member {
     private final String department;

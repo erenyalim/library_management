@@ -1,7 +1,7 @@
 package model.material;
 
 import exception.rule.InvalidOperationException;
-import model.abstraction.Material;
+import model.base.Material;
 
 public class Magazine extends Material {
     private static final int DEFAULT_LOAN_DAYS = 7;

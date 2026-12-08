@@ -1,4 +1,4 @@
-package model.abstraction;
+package model.base;
 
 import exception.rule.InvalidOperationException;
 import java.math.BigDecimal;

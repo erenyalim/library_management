@@ -1,4 +1,4 @@
-package model.abstraction;
+package model.base;
 
 import exception.record.MaterialNotAvailableException;
 import exception.rule.InvalidOperationException;
