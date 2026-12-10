@@ -1,7 +1,7 @@
 package model.base;
 
-import exception.record.MaterialNotAvailableException;
 import exception.rule.InvalidOperationException;
+import exception.rule.MaterialNotAvailableException;
 
 public abstract class Material {
     private final String id;

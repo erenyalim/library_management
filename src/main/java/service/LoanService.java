@@ -1,8 +1,8 @@
 package service;
 
 import exception.payment.PaymentException;
-import exception.record.MaterialNotAvailableException;
 import exception.rule.InvalidOperationException;
+import exception.rule.MaterialNotAvailableException;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.Objects;
