@@ -4,11 +4,17 @@ import exception.rule.InvalidOperationException;
 import java.math.BigDecimal;
 import model.base.Material;
 import model.base.Member;
+import model.member.FacultyMember;
 
 public class FacultyLoanPolicy implements LoanPolicy {
     private static final int MAX_ACTIVE_LOANS = 10;
     private static final int FACULTY_BONUS_DAYS = 7;
     private static final BigDecimal DAILY_PENALTY = new BigDecimal("2.00");
+
+    @Override
+    public boolean supports(Member member) {
+        return member instanceof FacultyMember;
+    }
 
     @Override
     public int getMaxActiveLoans() {

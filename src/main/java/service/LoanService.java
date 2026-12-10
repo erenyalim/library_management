@@ -6,28 +6,29 @@ import exception.rule.MaterialNotAvailableException;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.Objects;
-import model.member.FacultyMember;
 import model.loan.LoanRecord;
-import model.member.Student;
 import model.base.Material;
 import model.base.Member;
-import strategy.FacultyLoanPolicy;
 import strategy.LoanPolicy;
-import strategy.StudentLoanPolicy;
+import strategy.LoanPolicyResolver;
+import strategy.DefaultLoanPolicyResolver;
 
 public class LoanService {
+    private final LoanPolicyResolver policyResolver;
+
+    public LoanService() {
+        this(new DefaultLoanPolicyResolver());
+    }
+
+    public LoanService(LoanPolicyResolver policyResolver) {
+        if (policyResolver == null) {
+            throw new InvalidOperationException("Loan policy resolver cannot be null.");
+        }
+        this.policyResolver = policyResolver;
+    }
 
     public LoanPolicy resolvePolicyForMember(Member member) {
-        if (member == null) {
-            throw new InvalidOperationException("Member cannot be null.");
-        }
-        if (member instanceof Student) {
-            return new StudentLoanPolicy();
-        }
-        if (member instanceof FacultyMember) {
-            return new FacultyLoanPolicy();
-        }
-        throw new InvalidOperationException("Unsupported member type: " + member.getClass().getSimpleName());
+        return policyResolver.resolve(member);
     }
 
     public LoanRecord borrowMaterial(
@@ -187,11 +188,10 @@ public class LoanService {
     }
 
     private void validatePolicyMatchesMember(Member member, LoanPolicy policy) {
-        if (member instanceof Student && !(policy instanceof StudentLoanPolicy)) {
-            throw new InvalidOperationException("Student member requires StudentLoanPolicy.");
-        }
-        if (member instanceof FacultyMember && !(policy instanceof FacultyLoanPolicy)) {
-            throw new InvalidOperationException("FacultyMember requires FacultyLoanPolicy.");
+        if (!policy.supports(member)) {
+            throw new InvalidOperationException(
+                    "Loan policy does not support member type: " + member.getClass().getSimpleName()
+            );
         }
     }
 
